@@ -706,23 +706,21 @@
 
                                                     <Border Name="PART_ElemDescription"
                                                             Style="{DynamicResource DetailsPanelRoundedBorder}">
-                                                        <StackPanel>
-                                                            <Label Style="{DynamicResource PanelLabel}"
-                                                                   Content="{DynamicResource LOCGameDescriptionTitle}" />
-                                                            <ScrollViewer MinHeight="110"
-                                                                          MaxHeight="{DynamicResource DetailsViewDescriptionMaxHeight}"
-                                                                          Margin="0,5,0,5"
-                                                                          VerticalScrollBarVisibility="Auto">
-                                                                <HtmlTextView
-                                                                    Name="PART_HtmlDescription"
-                                                                    HtmlFontSize="{DynamicResource FontSize}"
-                                                                    HtmlFontFamily="{DynamicResource FontFamily}"
-                                                                    HtmlForeground="#afafaf"
-                                                                    LinkForeground="{DynamicResource PropertyItemButtonTextColor}"
-                                                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                                                    ScrollViewer.VerticalScrollBarVisibility="Disabled" />
-                                                            </ScrollViewer>
-                                                        </StackPanel>
+                                                        <Expander IsExpanded="True">
+                                                            <Expander.Header>
+                                                                <Label Style="{DynamicResource PanelLabel}"
+                                                                       Content="{DynamicResource LOCGameDescriptionTitle}" />
+                                                            </Expander.Header>
+                                                            <HtmlTextView
+                                                                Name="PART_HtmlDescription"
+                                                                Margin="0,5,0,5"
+                                                                HtmlFontSize="{DynamicResource FontSize}"
+                                                                HtmlFontFamily="{DynamicResource FontFamily}"
+                                                                HtmlForeground="#afafaf"
+                                                                LinkForeground="{DynamicResource PropertyItemButtonTextColor}"
+                                                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                                ScrollViewer.VerticalScrollBarVisibility="Disabled" />
+                                                        </Expander>
                                                     </Border>
 
                                                     <Border Padding="20,14,20,0">
