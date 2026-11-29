@@ -28,5 +28,6 @@ Thumbs.db
 _ReSharper*/
 [Tt]est[Rr]esult*
 .vs/
+build/
 #Nuget packages folder
 packages/
