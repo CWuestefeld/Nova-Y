@@ -115,8 +115,7 @@
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="*" MinHeight="50" MaxHeight="150" />
-                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" MinHeight="50" />
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
@@ -226,30 +225,18 @@
                                                     </ItemsControl.ItemsPanel>
                                                 </ItemsControl>
                                             </DockPanel>
-                                            <ScrollViewer Grid.Row="5" MinHeight="110"
-                                                          MaxHeight="{DynamicResource DetailsViewDescriptionMaxHeight}"
-                                                          VerticalScrollBarVisibility="Auto">
-                                                <HtmlTextView
-                                                    Name="PART_HtmlDescription"
-                                                    HtmlFontSize="{DynamicResource FontSize}"
-                                                    HtmlFontFamily="{DynamicResource FontFamily}"
-                                                    HtmlForeground="#afafaf"
-                                                    LinkForeground="{DynamicResource PropertyItemButtonTextColor}"                                      
-                                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                                    ScrollViewer.VerticalScrollBarVisibility="Disabled"/>
-                                            </ScrollViewer>
-                                            <ContentControl Grid.Row="6" x:Name="CheckLocalizations_PluginFlags" Height="30" Margin="0,10,0,0"
+                                            <ContentControl Grid.Row="5" x:Name="CheckLocalizations_PluginFlags" Height="30" Margin="0,10,0,0"
                                                             Visibility="{PluginSettings Plugin=CheckLocalizations, Path=EnableIntegrationFlags, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}"
                                                             HorizontalAlignment="Left" VerticalAlignment="Center"
                                                             Opacity="0.60" />
 
-                                            <ContentControl Grid.Row="7" VerticalAlignment="Bottom"
+                                            <ContentControl Grid.Row="6" VerticalAlignment="Bottom"
                                                         x:Name="LibraryManagement_PluginFeaturesIconList" Height="35" Margin="0,10,0,0"
                                                         HorizontalAlignment="Left"
                                                         Opacity="0.75"
                                                         Visibility="{PluginSettings Plugin=LibraryManagement, Path=EnableIntegrationFeatures, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                             
-                                            <WrapPanel Margin="0,0,0,0" Grid.Row="8" VerticalAlignment="Bottom">
+                                            <WrapPanel Margin="0,0,0,0" Grid.Row="7" VerticalAlignment="Bottom">
                                                 <Button Margin="0,15,18,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Name="PART_ButtonPlayAction" Style="{DynamicResource PlayButtonViews}" />
                                                 <Button Margin="0,15,18,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Name="PART_ButtonContextAction" Style="{DynamicResource ContextButtonViews}" />
                                                 <Button Name="PART_ButtonMoreActions" Content="&#xE712;" FontFamily="Segoe MDL2 Assets" Margin="0,15,18,0" Style="{DynamicResource MoreActionButtonViews}" />
@@ -715,6 +702,27 @@
                                                                 <ItemsControl Name="PART_ItemsRegions" />
                                                             </StackPanel>
                                                         </WrapPanel>
+                                                    </Border>
+
+                                                    <Border Name="PART_ElemDescription"
+                                                            Style="{DynamicResource DetailsPanelRoundedBorder}">
+                                                        <StackPanel>
+                                                            <Label Style="{DynamicResource PanelLabel}"
+                                                                   Content="{DynamicResource LOCGameDescriptionTitle}" />
+                                                            <ScrollViewer MinHeight="110"
+                                                                          MaxHeight="{DynamicResource DetailsViewDescriptionMaxHeight}"
+                                                                          Margin="0,5,0,5"
+                                                                          VerticalScrollBarVisibility="Auto">
+                                                                <HtmlTextView
+                                                                    Name="PART_HtmlDescription"
+                                                                    HtmlFontSize="{DynamicResource FontSize}"
+                                                                    HtmlFontFamily="{DynamicResource FontFamily}"
+                                                                    HtmlForeground="#afafaf"
+                                                                    LinkForeground="{DynamicResource PropertyItemButtonTextColor}"
+                                                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                                    ScrollViewer.VerticalScrollBarVisibility="Disabled" />
+                                                            </ScrollViewer>
+                                                        </StackPanel>
                                                     </Border>
 
                                                     <Border Padding="20,14,20,0">
