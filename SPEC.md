@@ -8,4 +8,5 @@
 - [x] Reposition the Genre labels. They're currently in a panel together with the Links. Take them out of there, placing them into the Hero area just above the Install/Play buttons.
 - [x] Decrease the visual intensity of the text of the reviews. It's currently too bright. Make it similar to the text of the Description.
 - [x] Consolidate the Recent Activity and Install Size indicators into the top-left panel that currently contains the Release Date.
-- [ ] Rework the Links buttons. They're currently in a panel below the "Recent Activity" panel. Change the presentation to a pop-up menu activated by a button to the right of the HLTB and System Checker buttons. This new button will need a "links" icon.
+- [x] Rework the Links buttons. They're currently in a panel below the "Recent Activity" panel. Change the presentation to a pop-up menu activated by a button to the right of the HLTB and System Checker buttons. This new button will need a "links" icon.
+- [x] Move the "Related games" panel from the left column to the right. 
