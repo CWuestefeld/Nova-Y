@@ -138,6 +138,13 @@
 
                                     <ContentControl x:Name="PlayState_GameStateSwitchControl" Margin="10,0,0,0"
                                                         Visibility="{PluginSettings Plugin=PlayState, Path=IsControlVisible, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <Menu Background="Transparent" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <MenuItem x:Name="LinksMenuButton"
+                                                  ItemsSource="{Binding Game.Links}"
+                                                  ToolTip="{DynamicResource LOCLinksLabel}"
+                                                  Style="{DynamicResource LinksMenuButtonStyle}"
+                                                  ItemContainerStyle="{DynamicResource LinksMenuItemStyle}" />
+                                    </Menu>
 
                                 </StackPanel>
 
@@ -464,31 +471,6 @@
                                                         </StackPanel>
                                                     </Label>
                                                     <ItemsControl Name="PART_ItemsTags" />
-
-                                                    <Label Name="PART_ElemLinks" >
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="&#xE167;" Style="{StaticResource Icon}" />
-                                                            <TextBlock Text="{DynamicResource LOCLinksLabel}" />
-                                                        </StackPanel>
-                                                    </Label>
-
-                                                    <ItemsControl ItemsSource="{Binding Game.Links}"
-                                                                  Visibility="{Binding ElementName=PART_ElemLinks, Path=Visibility}">
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <StackPanel/>
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate DataType="{x:Type Link}">
-                                                                <Button Content="{Binding Name}"
-                                                                        Style="{StaticResource PropertyItemLinkButton}"
-                                                                        ToolTip="{Binding Url}"
-                                                                        Command="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=DataContext.OpenLinkCommand}"
-                                                                        CommandParameter="{Binding}"/>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
 
                                                 </GridEx>
                                             </StackPanel>
