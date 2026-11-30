@@ -629,6 +629,18 @@
                                                                     <DataTrigger Binding="{Binding ElementName=PART_ElemRegion, Path=Visibility}" Value="Visible">
                                                                         <Setter Property="Visibility" Value="Visible" />
                                                                     </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemRecentActivity, Path=Visibility}" Value="Visible">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemAdded, Path=Visibility}" Value="Visible">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemInstallSize, Path=Visibility}" Value="Visible">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemInstallDirectory, Path=Visibility}" Value="Visible">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Border.Style>
@@ -720,6 +732,26 @@
                                                                 <Label Content="{DynamicResource LOCRegionLabel}" />
                                                                 <ItemsControl Name="PART_ItemsRegions" />
                                                             </StackPanel>
+
+                                                            <StackPanel Name="PART_ElemRecentActivity">
+                                                                <Label Content="{DynamicResource LOCRecentActivityLabel}" />
+                                                                <TextBlock Name="PART_TextRecentActivity" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Name="PART_ElemAdded">
+                                                                <Label Content="{DynamicResource LOCDateAddedLabel}" />
+                                                                <TextBlock Name="PART_TextAdded" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Name="PART_ElemInstallSize">
+                                                                <Label Content="{DynamicResource LOCInstallSizeLabel}" />
+                                                                <TextBlock Name="PART_TextInstallSize" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
+                                                            </StackPanel>
+
+                                                            <StackPanel Name="PART_ElemInstallDirectory">
+                                                                <Label Content="{DynamicResource LOCGameInstallDirTitle}" />
+                                                                <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center" />
+                                                            </StackPanel>
                                                         </WrapPanel>
                                                     </Border>
 
@@ -740,59 +772,6 @@
                                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                                                 ScrollViewer.VerticalScrollBarVisibility="Disabled" />
                                                         </Expander>
-                                                    </Border>
-
-                                                    <Border Padding="20,14,20,0">
-                                                        <Border.Style>
-                                                            <Style BasedOn="{StaticResource DetailsPanelRoundedBorder}" TargetType="Border">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemRecentActivity, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemRecentActivity, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemAdded, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemInstallSize, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemInstallDirectory, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Border.Style>
-                                                        <Border.Resources>
-                                                            <Style TargetType="Button" BasedOn="{StaticResource PropertyItemButton}" />
-                                                            <Style TargetType="StackPanel">
-                                                                <Setter Property="Margin" Value="0,0,20,14" />
-                                                            </Style>
-                                                        </Border.Resources>
-                                                        <WrapPanel>
-                                                            <StackPanel Name="PART_ElemRecentActivity">
-                                                                <Label Content="{DynamicResource LOCRecentActivityLabel}" />
-                                                                <TextBlock Name="PART_TextRecentActivity" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
-                                                            </StackPanel>
-
-                                                            <StackPanel Name="PART_ElemAdded">
-                                                                <Label Content="{DynamicResource LOCDateAddedLabel}" />
-                                                                <TextBlock Name="PART_TextAdded" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
-                                                            </StackPanel>
-
-                                                            <StackPanel Name="PART_ElemInstallSize">
-                                                                <Label Content="{DynamicResource LOCInstallSizeLabel}" />
-                                                                <TextBlock Name="PART_TextInstallSize" VerticalAlignment="Center" Style="{DynamicResource TextBlockGameScore}" />
-                                                            </StackPanel>
-
-                                                            <StackPanel Name="PART_ElemInstallDirectory">
-                                                                <Label Content="{DynamicResource LOCGameInstallDirTitle}" />
-                                                                <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center" />
-                                                            </StackPanel>
-
-                                                        </WrapPanel>
                                                     </Border>
 
                                                     <Border Style="{DynamicResource DetailsPanelRoundedBorder}"
