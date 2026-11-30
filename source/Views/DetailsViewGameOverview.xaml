@@ -284,6 +284,13 @@
                                                                 Visibility="{PluginSettings Plugin=SystemChecker, Path=EnableIntegrationButton, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                                 <ContentControl x:Name="CheckLocalizations_PluginButton" Height="54" VerticalAlignment="Center" Margin="0,15,10,0"
                                                                 Visibility="{PluginSettings Plugin=CheckLocalizations, Path=EnableIntegrationButton, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <Menu Background="Transparent" Margin="0,15,10,0" VerticalAlignment="Center">
+                                                    <MenuItem x:Name="LinksMenuButton"
+                                                              ItemsSource="{Binding Game.Links}"
+                                                              ToolTip="{DynamicResource LOCLinksLabel}"
+                                                              Style="{DynamicResource LinksMenuButtonStyle}"
+                                                              ItemContainerStyle="{DynamicResource LinksMenuItemStyle}" />
+                                                </Menu>
                                             </WrapPanel>
                                         </Grid>
                                         <Grid Grid.Column="2">
@@ -791,15 +798,12 @@
                                                                     <DataTrigger Binding="{Binding ElementName=PART_ElemCategories, Path=Visibility}" Value="Visible">
                                                                         <Setter Property="Visibility" Value="Visible" />
                                                                     </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemLinks, Path=Visibility}" Value="Visible">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Border.Style>
                                                         <Grid>
                                                             <StackPanel>
-                                                                <StackPanel Name="PART_ElemCategories" Margin="0,0,0,20">
+                                                                <StackPanel Name="PART_ElemCategories" Margin="0">
                                                                     <Label FontSize="{DynamicResource FontSizeLarger}"
                                                                            Foreground="{DynamicResource TextBrush}"
                                                                            FontWeight="Medium"
@@ -816,31 +820,6 @@
                                                                                     <Button Content="{Binding Name}"
                                                                                             Style="{StaticResource PropertyItemRoundedPanelButton}"
                                                                                             Command="{Binding RelativeSource={RelativeSource AncestorType=Grid}, Path=DataContext.SetCategoryFilterCommand}"
-                                                                                            CommandParameter="{Binding}"/>
-                                                                                </DataTemplate>
-                                                                            </ItemsControl.ItemTemplate>
-                                                                        </ItemsControl>
-                                                                    </Grid>
-                                                                </StackPanel>
-
-                                                                <StackPanel Name="PART_ElemLinks" Margin="0,0,0,20">
-                                                                    <Label FontSize="{DynamicResource FontSizeLarger}"
-                                                                           Foreground="{DynamicResource TextBrush}"
-                                                                           FontWeight="Medium"
-                                                                           Content="{DynamicResource LOCLinksLabel}" />
-                                                                    <Grid MinHeight="45">
-                                                                        <ItemsControl ItemsSource="{Binding Game.Links}">
-                                                                            <ItemsControl.ItemsPanel>
-                                                                                <ItemsPanelTemplate>
-                                                                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center"/>
-                                                                                </ItemsPanelTemplate>
-                                                                            </ItemsControl.ItemsPanel>
-                                                                            <ItemsControl.ItemTemplate>
-                                                                                <DataTemplate DataType="{x:Type Link}">
-                                                                                    <Button Content="{Binding Name}"
-                                                                                            Style="{StaticResource PropertyItemLinkRoundedPanelButton}"
-                                                                                            ToolTip="{Binding Url}"
-                                                                                            Command="{Binding RelativeSource={RelativeSource AncestorType=Grid}, Path=DataContext.OpenLinkCommand}"
                                                                                             CommandParameter="{Binding}"/>
                                                                                 </DataTemplate>
                                                                             </ItemsControl.ItemTemplate>
