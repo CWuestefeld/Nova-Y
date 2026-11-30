@@ -293,7 +293,8 @@
     <SolidColorBrush x:Key="SearchWindowBackgroundBrush" Color="#3c3a3d" />
     <SolidColorBrush x:Key="SearchWindowSearchTextForegroundBrush" Color="#cac9cb" />
     <SolidColorBrush x:Key="DetailsViewPanelBackgroundBrush" Color="#24262a" />
-    <SolidColorBrush x:Key="DetailsViewPanelTextForegroundBrush" Color="#adadad" />
+    <Color x:Key="DetailsViewPanelTextForegroundColor">#adadad</Color>
+    <SolidColorBrush x:Key="DetailsViewPanelTextForegroundBrush" Color="{DynamicResource DetailsViewPanelTextForegroundColor}" />
     <SolidColorBrush x:Key="DetailsViewPanelIconForegroundBrush" Color="#adadad" />
     <SolidColorBrush x:Key="DetailsViewPanelPropertyItemButtonBackgroundBrush" Color="#3a3c40" />
     <sys:String x:Key="DefaultLinkIcon">&#xEF71;</sys:String>
